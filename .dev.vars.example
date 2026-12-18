@@ -1,0 +1,4 @@
+# Local Pages Functions only. Use a staging Turnstile secret with hostname checks.
+TURNSTILE_SECRET_KEY=
+RATE_LIMIT_SALT=local-development-only-change-me
+

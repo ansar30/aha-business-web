@@ -1,0 +1,72 @@
+{
+  "name": "chennai-home-services",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start:static": "npx wrangler pages dev out",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "tsx --test tests/unit/enquiry.test.ts tests/integration/enquiries.test.ts",
+    "test:e2e": "playwright test",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate:local": "wrangler d1 migrations apply hearthline-enquiries --local",
+    "studio": "sanity dev",
+    "worker:dev": "wrangler dev --config workers/email-retry/wrangler.jsonc",
+    "verify:export": "node scripts/verify-export.mjs"
+  },
+  "dependencies": {
+    "@radix-ui/react-slot": "^1.5.4",
+    "@sanity/client": "^8.18.0",
+    "@sentry/browser": "^11.28.0",
+    "@sentry/cloudflare": "^11.28.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "drizzle-orm": "^0.45.4",
+    "lucide-react": "^1.94.0",
+    "motion": "^15.0.3",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-hook-form": "^7.93.0",
+    "sanity": "^7.1.0",
+    "styled-components": "^6.7.0",
+    "tailwind-merge": "^3.7.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@cloudflare/workers-types": "^5.20261217.1",
+    "@playwright/test": "^1.66.1",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "drizzle-kit": "^0.31.11",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.3",
+    "prettier": "^3.10.3",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.16",
+    "typescript": "^6.0.3",
+    "wrangler": "^4.176.0"
+  },
+  "engines": {
+    "node": ">=24.15.0"
+  },
+  "overrides": {
+    "@esbuild-kit/core-utils": {
+      "esbuild": "0.25.12"
+    },
+    "@vercel/frameworks": {
+      "js-yaml": "3.15.3",
+      "smol-toml": "1.9.1"
+    },
+    "@oclif/core": {
+      "minimatch": "11.0.18"
+    }
+  }
+}
